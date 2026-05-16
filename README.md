@@ -5,7 +5,7 @@
 
 Di challenge kali ini kita mendapatkan contract yg berisi logika sistem challenge kali ini
 
-Berdasarkan analisis fungsi deposit, terdapat logika pemeriksaan kondisi berikut:Solidity
+
 <img width="677" height="404" alt="image" src="https://github.com/user-attachments/assets/17aaefba-6b20-4524-901e-e3dfd09b9a30" />
 
 Celah Keamanan (Vulnerability)Tipe data yang digunakan adalah uint256 (Unsigned Integer 256-bit). Variabel jenis ini memiliki batas nilai maksimum sebesar $2^{256} - 1$.Logika di atas mengharapkan nilai saldo baru (balances[msg.sender]) menjadi lebih kecil daripada nilai yang didepositokan (amount). Hal ini hanya bisa terjadi jika kita memicu fenomena Integer Overflow. Jika kita mengirimkan nilai deposit terbesar yang memenuhi kapasitas uint256, hasil penjumlahan akan melewati batas maksimum dan berputar kembali ke angka yang sangat kecil (mendekati 0).
